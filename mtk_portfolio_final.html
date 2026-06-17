@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTK Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a2e;
+  --purple:#7c3aed;--pl:#a855f7;--pglow:rgba(124,58,237,0.3);
+  --pink:#ec4899;--text:#f1f0f5;--text2:#a89bc4;--text3:#6b5f82;
+  --border:rgba(124,58,237,0.25);--card:rgba(26,26,46,0.8);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.13;animation:float 8s ease-in-out infinite}
+.orb1{width:420px;height:420px;background:var(--purple);top:-120px;left:-100px}
+.orb2{width:300px;height:300px;background:var(--pink);bottom:20%;right:-80px;animation-delay:3s}
+.orb3{width:260px;height:260px;background:#3b82f6;bottom:-50px;left:30%;animation-delay:5s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.05)}}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite;opacity:0}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:var(--o)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-size:1.15rem;font-weight:700;background:linear-gradient(135deg,var(--pl),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px}
+.nav-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:.5px;transition:color .3s;text-transform:uppercase}
+.nav-links a:hover{color:var(--pl)}
+
+main{position:relative;z-index:1}
+section{padding:5rem 2rem;max-width:920px;margin:0 auto}
+
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:6rem;max-width:920px;margin:0 auto;padding-left:2rem;padding-right:2rem}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,0.15);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-size:.75rem;color:var(--pl);letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem;width:fit-content}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--pl);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-name{font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:700;line-height:1.1;margin-bottom:.5rem}
+.name-last{background:linear-gradient(135deg,var(--pl),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-role{font-family:'Fira Code',monospace;font-size:1rem;color:var(--pl);margin-bottom:.5rem}
+.hero-sub{font-size:.85rem;color:var(--text3);margin-bottom:1.5rem;font-family:'Fira Code',monospace}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--pl);margin-left:2px;vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{font-size:.95rem;color:var(--text2);max-width:540px;line-height:1.85;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:.75rem 1.6rem;background:linear-gradient(135deg,var(--purple),#6d28d9);color:#fff;border:none;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--pglow)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:.75rem 1.6rem;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s;text-decoration:none}
+.btn-outline:hover{border-color:var(--pl);background:rgba(124,58,237,.08)}
+.btn-cv{display:inline-flex;align-items:center;gap:8px;padding:.75rem 1.6rem;background:linear-gradient(135deg,#ec4899,#be185d);color:#fff;border:none;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-cv:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(236,72,153,.35)}
+
+.section-label{font-family:'Fira Code',monospace;font-size:.78rem;color:var(--pl);text-transform:uppercase;letter-spacing:2px;margin-bottom:.4rem}
+.section-title{font-size:1.9rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+.section-line{width:55px;height:3px;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:2px;margin-bottom:2.8rem}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-text{color:var(--text2);line-height:1.9;font-size:.92rem}
+.about-text p{margin-bottom:1rem}
+.about-text strong{color:var(--pl)}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;transition:border-color .3s,transform .3s}
+.stat-card:hover{border-color:var(--pl);transform:translateY(-3px)}
+.stat-num{font-size:1.9rem;font-weight:700;background:linear-gradient(135deg,var(--pl),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:.72rem;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:border-color .3s,transform .3s;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--pink));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card:hover{border-color:var(--pl);transform:translateY(-4px)}
+.skill-icon{font-size:1.8rem;margin-bottom:.7rem}
+.skill-name{font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:.3rem}
+.skill-level{font-size:.73rem;color:var(--text3);margin-bottom:.7rem}
+.skill-bar{height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:2px}
+
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--purple),transparent)}
+.timeline-item{position:relative;margin-bottom:2rem;padding-left:1.5rem;cursor:pointer}
+.timeline-dot{position:absolute;left:-2.5rem;top:6px;width:12px;height:12px;background:var(--purple);border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 12px var(--pglow);transition:transform .2s}
+.timeline-item:hover .timeline-dot{transform:scale(1.4)}
+.timeline-date{font-family:'Fira Code',monospace;font-size:.75rem;color:var(--pl);margin-bottom:.4rem;letter-spacing:1px}
+.timeline-role{font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:.2rem}
+.timeline-company{font-size:.82rem;color:var(--text3);margin-bottom:.5rem}
+.timeline-toggle{font-size:.75rem;color:var(--pl);font-family:'Fira Code',monospace;margin-bottom:.5rem;display:flex;align-items:center;gap:6px}
+.timeline-toggle span{transition:transform .3s;display:inline-block}
+.timeline-toggle.open span{transform:rotate(90deg)}
+.timeline-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.timeline-body.open{max-height:400px}
+.timeline-desc{font-size:.88rem;color:var(--text2);line-height:1.8;padding-top:.3rem}
+.cert-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.cert-badge{font-size:.68rem;padding:3px 10px;background:rgba(124,58,237,.15);color:var(--pl);border-radius:100px;border:1px solid rgba(124,58,237,.3)}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.7rem;transition:border-color .3s,transform .3s;position:relative;overflow:hidden;cursor:pointer}
+.project-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,.06),transparent);opacity:0;transition:opacity .3s}
+.project-card:hover{border-color:var(--pl);transform:translateY(-5px)}
+.project-card:hover::after{opacity:1}
+.project-emoji{font-size:2rem;margin-bottom:.8rem}
+.project-num{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--pl);margin-bottom:.6rem;letter-spacing:1px}
+.project-name{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+.project-desc{font-size:.83rem;color:var(--text2);line-height:1.7;margin-bottom:1.1rem}
+.project-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tag{font-size:.68rem;padding:3px 10px;background:rgba(124,58,237,.15);color:var(--pl);border-radius:100px;border:1px solid rgba(124,58,237,.3);font-weight:500}
+.project-link{font-size:.78rem;color:var(--pl);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:gap .2s}
+.project-link:hover{gap:8px}
+
+.team-intro{color:var(--text2);line-height:1.8;font-size:.93rem;margin-bottom:2.5rem;max-width:600px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4rem}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.6rem;text-align:center;transition:border-color .3s,transform .3s;position:relative;overflow:hidden}
+.team-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--pink));transform:scaleX(0);transition:transform .35s}
+.team-card:hover::before{transform:scaleX(1)}
+.team-card:hover{border-color:var(--pl);transform:translateY(-5px)}
+.team-avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;margin:0 auto 1rem;border:2px solid var(--border)}
+.av-purple{background:rgba(124,58,237,.2);color:var(--pl)}
+.av-pink{background:rgba(236,72,153,.2);color:#f472b6}
+.av-blue{background:rgba(59,130,246,.2);color:#60a5fa}
+.av-green{background:rgba(34,197,94,.2);color:#4ade80}
+.av-orange{background:rgba(249,115,22,.2);color:#fb923c}
+.team-name{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+.team-role{font-size:.72rem;color:var(--pl);font-family:'Fira Code',monospace;margin-bottom:.6rem;letter-spacing:.5px}
+.team-skills{font-size:.73rem;color:var(--text3);line-height:1.6}
+.team-badge{display:inline-block;font-size:.63rem;padding:2px 8px;background:rgba(124,58,237,.15);color:var(--pl);border-radius:100px;border:1px solid rgba(124,58,237,.25);margin-top:.6rem}
+
+.contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-info h3{font-size:1.2rem;font-weight:700;margin-bottom:.8rem}
+.contact-info p{color:var(--text2);line-height:1.8;font-size:.9rem;margin-bottom:1.4rem}
+.contact-links{display:flex;flex-direction:column;gap:.75rem}
+.contact-link{display:flex;align-items:center;gap:12px;color:var(--text2);text-decoration:none;font-size:.87rem;transition:color .2s}
+.contact-link:hover{color:var(--pl)}
+.cli{width:34px;height:34px;background:rgba(124,58,237,.12);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.contact-form{display:flex;flex-direction:column;gap:.9rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.7rem .95rem;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--purple)}
+.form-group textarea{resize:vertical;min-height:95px}
+
+.cv-modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);align-items:center;justify-content:center}
+.cv-modal.open{display:flex}
+.cv-box{background:#111118;border:1px solid var(--border);border-radius:20px;padding:2rem;max-width:700px;width:90%;max-height:85vh;overflow-y:auto;position:relative}
+.cv-close{position:absolute;top:1rem;right:1rem;background:rgba(124,58,237,.15);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:1.1rem;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.cv-close:hover{background:rgba(124,58,237,.3)}
+.cv-header{margin-bottom:1.5rem}
+.cv-header h2{font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--pl),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cv-header p{color:var(--text3);font-size:.82rem;font-family:'Fira Code',monospace;margin-top:.3rem}
+.cv-section{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.cv-section:last-child{border-bottom:none;margin-bottom:0}
+.cv-section-title{font-size:.75rem;color:var(--pl);text-transform:uppercase;letter-spacing:2px;font-family:'Fira Code',monospace;margin-bottom:.8rem}
+.cv-item{margin-bottom:.9rem}
+.cv-item-title{font-size:.92rem;font-weight:600;color:var(--text);margin-bottom:.2rem}
+.cv-item-sub{font-size:.78rem;color:var(--text3);margin-bottom:.3rem;font-family:'Fira Code',monospace}
+.cv-item-desc{font-size:.82rem;color:var(--text2);line-height:1.7}
+.cv-skills-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.cv-tag{font-size:.7rem;padding:3px 10px;background:rgba(124,58,237,.12);color:var(--pl);border-radius:100px;border:1px solid rgba(124,58,237,.25)}
+.cv-download{margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap}
+
+footer{position:relative;z-index:1;text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--text3);font-size:.8rem}
+footer span{color:var(--pl)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:640px){
+  .about-grid,.contact-wrapper{grid-template-columns:1fr}
+  .nav-links{gap:.8rem}
+  .hero-name{font-size:2rem}
+  nav{padding:.8rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+<div class="stars" id="stars"></div>
+
+<div class="cv-modal" id="cvModal">
+  <div class="cv-box">
+    <button class="cv-close" onclick="document.getElementById('cvModal').classList.remove('open')">✕</button>
+    <div class="cv-header">
+      <h2>Muhammad Talha Khan</h2>
+      <p>Computer Scientist | Full Stack Developer | AI & ML Engineer · Rawalpindi, Pakistan</p>
+    </div>
+    <div class="cv-section">
+      <div class="cv-section-title">Contact</div>
+      <div class="cv-skills-row">
+        <span class="cv-tag">📞 0311-6047930</span>
+        <span class="cv-tag">✉ mttrader@email.com</span>
+        <span class="cv-tag">🔗 linkedin.com/in/talhakhan-dev</span>
+        <span class="cv-tag">🐙 github.com/talhakhan-dev</span>
+        <span class="cv-tag">📍 Rawalpindi, Pakistan</span>
+      </div>
+    </div>
+    <div class="cv-section">
+      <div class="cv-section-title">Professional Summary</div>
+      <div class="cv-item-desc">Highly motivated Computer Scientist specializing in AI, Machine Learning, Deep Learning, Agentic AI, and Computer Vision. Strong foundation in full-stack development with 6 months of professional experience. Passionate about building intelligent, scalable solutions that solve real-world problems.</div>
+    </div>
+    <div class="cv-section">
+      <div class="cv-section-title">Education</div>
+      <div class="cv-item">
+        <div class="cv-item-title">BSCS — Arid Agriculture University</div>
+        <div class="cv-item-sub">2021 – Present · CGPA 3.2</div>
+        <div class="cv-item-desc">Data Structures, Algorithms, Databases, AI, Machine Learning</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-title">FSc — Emalah Foundation College</div>
+        <div class="cv-item-sub">2024 · A Grade</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-title">Matriculation — Emalah Foundation School</div>
+        <div class="cv-item-sub">2021 · A+ Grade</div>
+      </div>
+    </div>
+    <div class="cv-section">
+      <div class="cv-section-title">Certificates</div>
+      <div class="cv-skills-row">
+        <span class="cv-tag">Database & AI Certificate</span>
+        <span class="cv-tag">Machine Learning AI Certificate</span>
+      </div>
+    </div>
+    <div class="cv-section">
+      <div class="cv-section-title">Technical Skills</div>
+      <div class="cv-skills-row">
+        <span class="cv-tag">Python</span><span class="cv-tag">Machine Learning</span><span class="cv-tag">Deep Learning</span><span class="cv-tag">Agentic AI</span><span class="cv-tag">Computer Vision</span><span class="cv-tag">OpenCV</span><span class="cv-tag">TensorFlow</span><span class="cv-tag">PyTorch</span><span class="cv-tag">Scikit-learn</span>
+        <span class="cv-tag">JavaScript</span><span class="cv-tag">React</span><span class="cv-tag">Node.js</span><span class="cv-tag">HTML5</span><span class="cv-tag">CSS3</span>
+        <span class="cv-tag">MySQL</span><span class="cv-tag">MongoDB</span><span class="cv-tag">PostgreSQL</span>
+        <span class="cv-tag">Git</span><span class="cv-tag">Docker</span><span class="cv-tag">AWS</span>
+      </div>
+    </div>
+    <div class="cv-section">
+      <div class="cv-section-title">Experience</div>
+      <div class="cv-item">
+        <div class="cv-item-title">Full Stack Developer — Software House</div>
+        <div class="cv-item-sub">6 Months Professional Experience</div>
+        <div class="cv-item-desc">Developed and maintained full-stack web applications. Worked with React, Node.js, and databases in a professional team environment delivering client projects.</div>
+      </div>
+    </div>
+    <div class="cv-section">
+      <div class="cv-section-title">Projects</div>
+      <div class="cv-item"><div class="cv-item-title">Arid Car Price Predictor</div><div class="cv-item-desc">ML-based web tool to forecast used car prices using Python & Scikit-learn.</div></div>
+      <div class="cv-item"><div class="cv-item-title">Smart AI Assistant</div><div class="cv-item-desc">Intelligent web-based AI assistant with NLP capabilities.</div></div>
+      <div class="cv-item"><div class="cv-item-title">Blood Donation Finder</div><div class="cv-item-desc">Web platform connecting donors & recipients with map integration. Django.</div></div>
+      <div class="cv-item"><div class="cv-item-title">Shopify Store Website</div><div class="cv-item-desc">Custom Shopify e-commerce store with optimized theme and product management.</div></div>
+      <div class="cv-item"><div class="cv-item-title">Arid Enrollment System</div><div class="cv-item-desc">Student course registration system for Arid University. PHP, MySQL.</div></div>
+    </div>
+    <div class="cv-download">
+      <button class="btn-cv" onclick="alert('Apna CV PDF link yahan add karein!')">⬇ Download PDF</button>
+      <button class="btn-outline" onclick="document.getElementById('cvModal').classList.remove('open')">Close</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">MTK Portfolio</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+<div id="hero" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:6rem;max-width:920px;margin:0 auto;padding-left:2rem;padding-right:2rem">
+  <div class="hero-tag">Available for work</div>
+  <h1 class="hero-name">
+    <span>Muhammad Talha<br></span>
+    <span class="name-last">Khan</span>
+  </h1>
+  <p class="hero-role" id="typed-title">&nbsp;<span class="cursor"></span></p>
+  <p class="hero-sub">BSCS · Arid Agriculture University · CGPA 3.2</p>
+  <p class="hero-desc">AI & ML Engineer, Agentic AI Specialist, and Computer Vision Engineer from Rawalpindi, Pakistan. Building intelligent systems that think, learn, and see — one model at a time.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">View My Work →</a>
+    <a href="#team" class="btn-outline">Our Team</a>
+    <button class="btn-cv" onclick="document.getElementById('cvModal').classList.add('open')">📄 View My CV</button>
+  </div>
+</div>
+
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">who am i</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Assalam o Alaikum! I'm <strong>Muhammad Talha Khan</strong>, an <strong>AI & ML Engineer</strong>, <strong>Agentic AI Specialist</strong>, and <strong>Computer Vision Engineer</strong> based in Rawalpindi, Pakistan.</p>
+      <p>Currently pursuing <strong>BSCS at Arid Agriculture University</strong> (CGPA 3.2), I specialize in building intelligent systems — from predictive ML models to autonomous agentic AI pipelines and computer vision applications.</p>
+      <p>I also bring <strong>6 months of professional full-stack development</strong> experience from a software house, giving me a strong foundation in building end-to-end web solutions alongside my AI expertise.</p>
+      <p>I hold certifications in <strong>Database & AI</strong> and <strong>Machine Learning AI</strong>, and I'm passionate about pushing the boundaries of what intelligent systems can do.</p>
+      <p style="font-family:'Fira Code',monospace;font-size:.8rem;color:var(--text3)">📧 mttrader@email.com · 📞 0311-6047930 · 📍 Rawalpindi, PK</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-num">3.2</div><div class="stat-label">CGPA</div></div>
+      <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Projects</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Certificates</div></div>
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Team Members</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">what i know</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card"><div class="skill-icon">🤖</div><div class="skill-name">Machine Learning</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🧠</div><div class="skill-name">Deep Learning</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🦾</div><div class="skill-name">Agentic AI</div><div class="skill-level">Specialist</div><div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">👁️</div><div class="skill-name">Computer Vision</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🐍</div><div class="skill-name">Python / Django</div><div class="skill-level">Expert</div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">React / Node.js</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">MySQL / MongoDB</div><div class="skill-level">Advanced</div><div class="skill-bar"><div class="skill-fill" style="width:84%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">☁️</div><div class="skill-name">Docker / AWS</div><div class="skill-level">Intermediate</div><div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">my journey</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline reveal">
+
+    <div class="timeline-item" onclick="toggleExp(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Present</div>
+      <div class="timeline-role">AI & ML Engineer — Freelance</div>
+      <div class="timeline-company">Self-employed · Rawalpindi, Pakistan</div>
+      <div class="timeline-toggle" id="tog0"><span>▶</span> Click to expand</div>
+      <div class="timeline-body">
+        <div class="timeline-desc">Designing and deploying machine learning models and AI-powered web applications for clients. Specializing in predictive modeling, NLP, and intelligent automation using Python, TensorFlow, and Scikit-learn. Delivering scalable AI solutions tailored to real-world business needs.</div>
+        <div class="cert-badges"><span class="cert-badge">Python</span><span class="cert-badge">TensorFlow</span><span class="cert-badge">Scikit-learn</span><span class="cert-badge">NLP</span><span class="cert-badge">ML Deployment</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item" onclick="toggleExp(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">6 Months</div>
+      <div class="timeline-role">Full Stack Developer</div>
+      <div class="timeline-company">Software House · Rawalpindi</div>
+      <div class="timeline-toggle" id="tog1"><span>▶</span> Click to expand</div>
+      <div class="timeline-body">
+        <div class="timeline-desc">Worked professionally in a software house for 6 months as a Full Stack Developer. Built and maintained client web applications using React, Node.js, and MySQL. Collaborated in Agile teams, delivered features on time, and gained hands-on experience in real-world software development workflows.</div>
+        <div class="cert-badges"><span class="cert-badge">React</span><span class="cert-badge">Node.js</span><span class="cert-badge">MySQL</span><span class="cert-badge">REST APIs</span><span class="cert-badge">Agile</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item" onclick="toggleExp(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Certificate</div>
+      <div class="timeline-role">Database & AI Certificate</div>
+      <div class="timeline-company">Certified Professional</div>
+      <div class="timeline-toggle" id="tog2"><span>▶</span> Click to expand</div>
+      <div class="timeline-body">
+        <div class="timeline-desc">Completed an accredited certification in Database Management and Artificial Intelligence. Gained deep understanding of relational and non-relational databases, SQL optimization, and foundational AI concepts including knowledge representation, search algorithms, and AI system design.</div>
+        <div class="cert-badges"><span class="cert-badge">Database Design</span><span class="cert-badge">SQL</span><span class="cert-badge">AI Fundamentals</span><span class="cert-badge">Certified</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item" onclick="toggleExp(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Certificate</div>
+      <div class="timeline-role">Machine Learning AI Certificate</div>
+      <div class="timeline-company">Certified Professional</div>
+      <div class="timeline-toggle" id="tog3"><span>▶</span> Click to expand</div>
+      <div class="timeline-body">
+        <div class="timeline-desc">Earned a professional certification in Machine Learning and AI. Covered supervised and unsupervised learning, neural networks, deep learning architectures, model evaluation, and deployment. Applied knowledge to build real ML projects including the Arid Car Price Predictor.</div>
+        <div class="cert-badges"><span class="cert-badge">Supervised Learning</span><span class="cert-badge">Neural Networks</span><span class="cert-badge">Deep Learning</span><span class="cert-badge">Model Deployment</span><span class="cert-badge">Certified</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item" onclick="toggleExp(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Agentic AI</div>
+      <div class="timeline-role">Agentic AI Engineer</div>
+      <div class="timeline-company">Specialization</div>
+      <div class="timeline-toggle" id="tog4"><span>▶</span> Click to expand</div>
+      <div class="timeline-body">
+        <div class="timeline-desc">Specialized in designing and building autonomous AI agent systems. Experienced in building multi-agent pipelines, tool-using LLM agents, RAG systems, and agentic workflows using LangChain, AutoGen, and similar frameworks. Focused on creating AI systems that can reason, plan, and act independently.</div>
+        <div class="cert-badges"><span class="cert-badge">LangChain</span><span class="cert-badge">AutoGen</span><span class="cert-badge">RAG</span><span class="cert-badge">LLM Agents</span><span class="cert-badge">Multi-Agent Systems</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item" onclick="toggleExp(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Computer Vision</div>
+      <div class="timeline-role">Computer Vision Engineer</div>
+      <div class="timeline-company">Specialization</div>
+      <div class="timeline-toggle" id="tog5"><span>▶</span> Click to expand</div>
+      <div class="timeline-body">
+        <div class="timeline-desc">Expert in computer vision techniques for real-world applications. Skilled in image classification, object detection, facial recognition, and video analysis using OpenCV, YOLO, and deep CNN architectures. Applied computer vision in multiple projects from healthcare to surveillance systems.</div>
+        <div class="cert-badges"><span class="cert-badge">OpenCV</span><span class="cert-badge">YOLO</span><span class="cert-badge">CNN</span><span class="cert-badge">Object Detection</span><span class="cert-badge">PyTorch</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item" onclick="toggleExp(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2021 – Present</div>
+      <div class="timeline-role">BSCS Student</div>
+      <div class="timeline-company">Arid Agriculture University · CGPA 3.2</div>
+      <div class="timeline-toggle" id="tog6"><span>▶</span> Click to expand</div>
+      <div class="timeline-body">
+        <div class="timeline-desc">Studying Computer Science with deep focus on AI, ML, software engineering, and databases. Applying academic knowledge to build real-world intelligent systems. Coursework includes Data Structures, Algorithms, Databases, Artificial Intelligence, and Software Engineering.</div>
+        <div class="cert-badges"><span class="cert-badge">AI</span><span class="cert-badge">Algorithms</span><span class="cert-badge">Databases</span><span class="cert-badge">Software Engineering</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">what i built</p>
+    <h2 class="section-title">My Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-emoji">🚗</div>
+      <div class="project-num">01 — ML Project</div>
+      <div class="project-name">Arid Car Price Predictor</div>
+      <div class="project-desc">A web-based ML tool that forecasts used car prices. Processed large datasets, implemented regression models, and deployed with a clean user-friendly interface.</div>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">ML</span><span class="tag">Web</span></div>
+      <a href="https://github.com/talhakhan-dev" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-emoji">🤖</div>
+      <div class="project-num">02 — AI Project</div>
+      <div class="project-name">Smart AI Assistant</div>
+      <div class="project-desc">An intelligent web-based AI assistant with natural language processing capabilities. Built to handle complex queries and provide smart, context-aware responses.</div>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Agentic AI</span><span class="tag">Web</span></div>
+      <a href="https://github.com/talhakhan-dev" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-emoji">🩸</div>
+      <div class="project-num">03 — Web App</div>
+      <div class="project-name">Blood Donation Finder</div>
+      <div class="project-desc">A web platform connecting blood donors and recipients in real-time. Includes map integration for easy location of donation centers and available donors.</div>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Maps API</span></div>
+      <a href="https://github.com/talhakhan-dev" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-emoji">🛍️</div>
+      <div class="project-num">04 — E-Commerce</div>
+      <div class="project-name">Shopify Store Website</div>
+      <div class="project-desc">Set up and customized a professional Shopify e-commerce website. Integrated apps, optimized theme design, and managed product listings for maximum online sales.</div>
+      <div class="project-tags"><span class="tag">Shopify</span><span class="tag">Liquid</span><span class="tag">UI/UX</span><span class="tag">E-commerce</span></div>
+      <a href="https://github.com/talhakhan-dev" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-emoji">🎓</div>
+      <div class="project-num">05 — Full Stack</div>
+      <div class="project-name">Arid Enrollment System</div>
+      <div class="project-desc">A streamlined web application for student course registration and management at Arid Agriculture University. Features robust database design and secure login system.</div>
+      <div class="project-tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Database</span></div>
+      <a href="https://github.com/talhakhan-dev" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-emoji">🎮</div>
+      <div class="project-num">06 — Full Stack</div>
+      <div class="project-name">Gaming Store Website</div>
+      <div class="project-desc">Dynamic online gaming store with product catalog, user authentication, shopping cart, and secure payment processing built with React and Node.js.</div>
+      <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+      <a href="https://github.com/talhakhan-dev" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="reveal">
+    <p class="section-label">the crew</p>
+    <h2 class="section-title">Our Team</h2>
+    <div class="section-line"></div>
+  </div>
+  <p class="team-intro reveal">We are a team of passionate developers, designers, and AI specialists from Arid Agriculture University, Rawalpindi. Together we build powerful, beautiful, and intelligent digital solutions.</p>
+  <div class="team-grid reveal">
+    <div class="team-card">
+      <div class="team-avatar av-purple">MTK</div>
+      <div class="team-name">Muhammad Talha Khan</div>
+      <div class="team-role">AI/ML + Full Stack</div>
+      <div class="team-skills">Machine Learning · Agentic AI · Computer Vision · Python · React</div>
+      <div class="team-badge">Team Lead</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-blue">HZF</div>
+      <div class="team-name">Huzaifa</div>
+      <div class="team-role">Full Stack + ML Specialist</div>
+      <div class="team-skills">Full Stack Web Development · Machine Learning · Frontend & Backend</div>
+      <div class="team-badge">Dev + ML</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-green">LAB</div>
+      <div class="team-name">Labib</div>
+      <div class="team-role">Backend + ML Engineer</div>
+      <div class="team-skills">Python · Django · Flask · Machine Learning · Data Science · APIs</div>
+      <div class="team-badge">Backend + ML</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-pink">AAZ</div>
+      <div class="team-name">Aaiza</div>
+      <div class="team-role">UI/UX + CV Specialist</div>
+      <div class="team-skills">Professional CV Design · UI/UX · Figma · Adobe · Visual Design</div>
+      <div class="team-badge">Design Lead</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar av-orange">WRS</div>
+      <div class="team-name">Waris</div>
+      <div class="team-role">Computer Vision Engineer</div>
+      <div class="team-skills">OpenCV · YOLO · CNN · Image Processing · Deep Learning · PyTorch</div>
+      <div class="team-badge">CV Engineer</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">get in touch</p>
+    <h2 class="section-title">Contact Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-wrapper reveal">
+    <div class="contact-info">
+      <h3>Let's build something amazing!</h3>
+      <p>Have an AI project idea? Want to collaborate? Looking for an ML engineer? I'm always open to new opportunities.</p>
+      <div class="contact-links">
+        <a href="mailto:mttrader@email.com" class="contact-link"><div class="cli">📧</div>mttrader@email.com</a>
+        <a href="tel:03116047930" class="contact-link"><div class="cli">📞</div>0311-6047930</a>
+        <a href="#" class="contact-link"><div class="cli">📍</div>Rawalpindi, Pakistan</a>
+        <a href="https://github.com/talhakhan-dev" class="contact-link" target="_blank"><div class="cli">🐙</div>github.com/talhakhan-dev</a>
+        <a href="https://linkedin.com/in/talhakhan-dev" class="contact-link" target="_blank"><div class="cli">💼</div>linkedin.com/in/talhakhan-dev</a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="Muhammad Ali"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="ali@example.com"></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project..."></textarea></div>
+      <button class="btn-primary" onclick="alert('Shukriya! Talha will get back to you soon.')">Send Message →</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Designed & Developed with 💜 by <span>Muhammad Talha Khan</span> · Rawalpindi, Pakistan · <span>github.com/talhakhan-dev</span></p>
+</footer>
+
+<script>
+const starsEl=document.getElementById('stars');
+for(let i=0;i<90;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.3+Math.random()*.6};animation-delay:${Math.random()*4}s`;starsEl.appendChild(s)}
+
+const titles=['AI & ML Engineer 🤖','Agentic AI Specialist 🦾','Computer Vision Engineer 👁️','Full Stack Developer 💻','Deep Learning Expert 🧠'];
+let ti=0,ci=0,del=false;
+const el=document.getElementById('typed-title');
+function type(){
+  const t=titles[ti];
+  if(!del){el.innerHTML=t.slice(0,++ci)+'<span class="cursor"></span>';if(ci===t.length){del=true;setTimeout(type,1800);return}}
+  else{el.innerHTML=t.slice(0,--ci)+'<span class="cursor"></span>';if(ci===0){del=false;ti=(ti+1)%titles.length}}
+  setTimeout(type,del?50:90)
+}
+type();
+
+function toggleExp(item){
+  const body=item.querySelector('.timeline-body');
+  const tog=item.querySelector('.timeline-toggle');
+  const isOpen=body.classList.contains('open');
+  document.querySelectorAll('.timeline-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.timeline-toggle').forEach(t=>{t.classList.remove('open');t.innerHTML='<span>▶</span> Click to expand'});
+  if(!isOpen){
+    body.classList.add('open');
+    tog.classList.add('open');
+    tog.innerHTML='<span>▶</span> Click to collapse';
+  }
+}
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('cvModal').classList.remove('open')});
+</script>
+</body>
+</html>
